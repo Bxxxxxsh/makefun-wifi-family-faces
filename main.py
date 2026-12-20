@@ -1,12 +1,13 @@
-"""Wi-Fi Dies, One Sentence: The Funny Backup Plan.
+"""One sentence for when the Wi-Fi dies completely.
 
-When the Wi-Fi dies, the backup plan is restarting the router, then yourself, then meeting your family.
+Restart the router, then yourself, then finally meet your family and hear the fridge.
 """
 
 from pathlib import Path
 
 LINE = (
-    'When the Wi-Fi dies, I restart the router, then myself, then discover my family has faces and the fridge has been humming in B-flat all along.'
+    "When the Wi-Fi dies, I restart the router, then myself, then discover "
+    "my family has faces and the fridge has been humming in B-flat all along."
 )
 
 
