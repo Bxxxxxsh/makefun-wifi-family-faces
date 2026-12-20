@@ -1,32 +1,46 @@
-"""One sentence for when the Wi-Fi dies completely.
+"""A tiny script whose whole job is one sentence about a dead router.
 
-The backup plan escalates: restart the router first, then restart
-yourself, then notice your family has faces and the fridge has
-been humming in B-flat the whole evening.
+The gag climbs in three steps. First comes the usual tech-support
+ritual, rebooting the box with the blinking lights. Then the reboot
+gets personal, as if the narrator were another device on the network.
+Only after both restarts does the offline world come into focus:
+relatives who turn out to have actual faces, and a kitchen appliance
+that has apparently been holding a B-flat drone under everything.
 """
 
 from pathlib import Path
 
-ROUTER_STEP = "When the Wi-Fi dies, I restart the router, then myself"
-FAMILY_STEP = "then discover my family has faces"
-FRIDGE_STEP = "and the fridge has been humming in B-flat all along"
-LINE = f"{ROUTER_STEP}, {FAMILY_STEP} {FRIDGE_STEP}."
+# Keeping the beats apart makes the slow escalation easy to follow.
+OPENING_BEAT = "When the Wi-Fi dies, I restart the router, then myself"
+HOUSEHOLD_BEAT = "then discover my family has faces"
+APPLIANCE_BEAT = "and the fridge has been humming in B-flat all along"
+
+EXPECTED_LENGTH = 142
+OUTPUT_PATH = Path("/output/entry.txt")
 
 
-def build_entry_text() -> str:
-    """Return the one sentence, with the fridge checked present."""
-    text = LINE.strip()
-    assert "B-flat" in text
-    assert text.endswith(".")
-    assert "\n" not in text
-    return text
+def assemble_sentence() -> str:
+    """Stitch the three beats into the single finished sentence."""
+    beats = [OPENING_BEAT, HOUSEHOLD_BEAT]
+    sentence = ", ".join(beats) + " " + APPLIANCE_BEAT + "."
+    return sentence
+
+
+def check_sentence(sentence: str) -> str:
+    """Guard the exact shape: one line, right length, fridge included."""
+    assert len(sentence) == EXPECTED_LENGTH, len(sentence)
+    assert sentence.count(".") == 1 and sentence.endswith(".")
+    assert "\n" not in sentence
+    assert "router" in sentence and "family has faces" in sentence
+    assert "B-flat" in sentence
+    return sentence
 
 
 def main() -> None:
-    output_dir = Path("/output")
-    output_dir.mkdir(parents=True, exist_ok=True)
-    entry_path = output_dir / "entry.txt"
-    entry_path.write_bytes(build_entry_text().encode("utf-8"))
+    """Write the checked sentence to /output/entry.txt, no newline."""
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    payload = check_sentence(assemble_sentence()).encode("utf-8")
+    OUTPUT_PATH.write_bytes(payload)
 
 
 if __name__ == "__main__":
