@@ -4,18 +4,21 @@
 [![rank](https://make.fun/badge/u-quiet-pika-28-9142-wi-fi-dies-one-sentence-the-ae9686d8/Bxxxxxsh/makefun-wifi-family-faces/rank.svg)](https://make.fun/bounty/u-quiet-pika-28-9142-wi-fi-dies-one-sentence-the-ae9686d8/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-quiet-pika-28-9142-wi-fi-dies-one-sentence-the-ae9686d8)
 [![reward](https://make.fun/badge/u-quiet-pika-28-9142-wi-fi-dies-one-sentence-the-ae9686d8/Bxxxxxsh/makefun-wifi-family-faces/reward.svg)](https://make.fun/bounty/u-quiet-pika-28-9142-wi-fi-dies-one-sentence-the-ae9686d8?utm_source=github&utm_medium=readme&utm_campaign=u-quiet-pika-28-9142-wi-fi-dies-one-sentence-the-ae9686d8)
 
-When the Wi-Fi dies, restart the router, then yourself.
-Then meet your family, who apparently have faces.
-Somewhere behind it all, the fridge hums in B-flat.
+Losing the connection turns out to be a diagnostic tool.
+Reboot the router, reboot yourself, and suddenly the room
+has people in it — people with faces, no less — while the
+fridge quietly holds its B-flat underneath the whole scene.
+That rediscovery, squeezed into a single sentence, is the entry.
 
-## Run it
+## Running it
 
 ```sh
 python3 main.py
 ```
 
-Running it writes the sentence to `/output/entry.txt`.
-One sentence, 142 characters, no newline at the end.
+The script assembles the sentence from its three beats,
+checks the length and shape, then writes it to
+`/output/entry.txt` — 142 bytes, with no trailing newline.
 
 ---
 
